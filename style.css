@@ -1,0 +1,253 @@
+/* Google Font */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#0f172a,#312e81,#4f46e5,#06b6d4);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+/* Animated Gradient */
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating Background Circles */
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.background span{
+    position:absolute;
+    display:block;
+    width:18px;
+    height:18px;
+    background:rgba(255,255,255,.15);
+    border-radius:50%;
+    animation:float 12s linear infinite;
+}
+
+.background span:nth-child(1){left:10%; animation-delay:0s;}
+.background span:nth-child(2){left:25%; animation-delay:2s;}
+.background span:nth-child(3){left:45%; animation-delay:4s;}
+.background span:nth-child(4){left:65%; animation-delay:1s;}
+.background span:nth-child(5){left:80%; animation-delay:3s;}
+.background span:nth-child(6){left:92%; animation-delay:5s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0);
+        opacity:0;
+    }
+    30%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120px) scale(2);
+        opacity:0;
+    }
+}
+
+/* Chat Window */
+.chat-container{
+    width:380px;
+    max-width:95%;
+    border-radius:25px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 0 40px rgba(0,0,0,.35);
+    overflow:hidden;
+}
+
+/* Header */
+.header{
+    display:flex;
+    align-items:center;
+    padding:18px;
+}
+
+/* AI Avatar */
+.avatar{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:12px;
+    background:linear-gradient(135deg,#00e5ff,#7c4dff);
+    box-shadow:
+        0 0 20px #00e5ff,
+        0 0 40px #7c4dff;
+    animation:pulse 2s infinite;
+}
+
+/* Avatar Glow */
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+        box-shadow:0 0 20px #00e5ff;
+    }
+    50%{
+        transform:scale(1.08);
+        box-shadow:0 0 40px #7c4dff;
+    }
+}
+
+.info{
+    margin-left:15px;
+}
+
+.info h2{
+    color:white;
+}
+
+.info p{
+    color:#9effa2;
+}
+/* Chat Box */
+.chat-box{
+    height:380px;
+    padding:20px;
+    overflow-y:auto;
+    color:white;
+}
+
+/* Message Bubble */
+.bot,
+.user{
+    max-width:80%;
+    padding:14px 18px;
+    border-radius:20px;
+    margin:12px;
+    animation:fadeIn .4s ease;
+}
+
+.bot{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+}
+
+.user{
+    background:linear-gradient(135deg,#00c6ff,#6a5cff);
+    margin-left:auto;
+    text-align:right;
+}
+
+/* Typing Animation */
+.typing{
+    display:none;
+    align-items:center;
+    color:white;
+    font-size:12px;
+    padding:10px 20px;
+}
+
+.typing span{
+    animation:blink 1.4s infinite;
+}
+
+.typing span:nth-child(2){
+    animation-delay:.2s;
+}
+
+.typing span:nth-child(3){
+    animation-delay:.4s;
+}
+
+@keyframes blink{
+    0%,20%{
+        opacity:0;
+    }
+    50%{
+        opacity:1;
+    }
+    100%{
+        opacity:0;
+    }
+}
+
+/* Input Area */
+.input-area{
+    display:flex;
+    gap:10px;
+    padding:15px;
+    background:rgba(255,255,255,.08);
+}
+
+/* Input */
+.input-area input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:14px;
+    border-radius:30px;
+    background:rgba(255,255,255,.12);
+    color:white;
+    font-size:12px;
+}
+
+/* Voice Button */
+#voiceBtn{
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:50%;
+    font-size:12px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(135deg,#7c4dff,#00e5ff);
+    box-shadow:0 0 20px #00e5ff;
+    transition:.3s;
+}
+
+#voiceBtn:hover{
+    transform:scale(1.1);
+}
+
+/* Neon Send Button */
+#sendBtn{
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:50%;
+    font-size:12px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(135deg,#00e5ff,#7c4dff);
+    box-shadow:0 0 25px #00e5ff;
+    transition:.3s;
+}
+
+#sendBtn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 40px #00e5ff;
+}
+
+/* Message Animation */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+}
+}
